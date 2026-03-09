@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiskomX - Media Belajar Sistem Komputer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        circuit: {
+                            dark: '#0f172a',
+                            darker: '#020617',
+                            blue: '#0891b2',
+                            gold: '#d97706',
+                            green: '#059669',
+                            red: '#dc2626'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-out forwards',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                        'data-flow': 'dataFlow 2s linear infinite',
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        dataFlow: { '0%': { backgroundPosition: '200% center' }, '100%': { backgroundPosition: '-200% center' } },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #ffffff;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230f172a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        .glass { background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(0, 0, 0, 0.05); }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.8) 100%); 
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(8, 145, 178, 0.2); 
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover { border-color: rgba(168, 85, 247, 0.5); transform: translateY(-3px); box-shadow: 0 10px 40px rgba(168, 85, 247, 0.15); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .data-line { background: linear-gradient(90deg, transparent, #0891b2, #a855f7, transparent); background-size: 200% auto; }
+        .data-line.active { animation: dataFlow 1s linear infinite; }
+        .hide-section { display: none !important; }
+        
+        input[type="radio"]:checked + span { font-weight: 600; color: #d97706; }
+        
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+
+        /* ================= KODE KEAMANAN BARU (ANTI-CHEAT & ANTI-LENS) ================= */
+        .no-select {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .anti-lens { position: relative; }
+        
+        /* Jaring Pengacak Kamera (Intensitas Dinaikkan) */
+        .anti-lens::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(0, 0, 0, 0.18),         /* Garis gelap tebal */
+                rgba(0, 0, 0, 0.18) 3px,
+                rgba(255, 255, 255, 0.2) 3px,  /* Garis terang tebal */
+                rgba(255, 255, 255, 0.2) 6px
+            );
+            pointer-events: none; 
+            z-index: 10;
+            animation: ocrJammer 5s linear infinite; /* Animasi bergerak cepat */
+        }
+        @keyframes ocrJammer {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+
+        /* Distorsi tepi huruf agar Blur saat difoto */
+        .anti-lens-text {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3), -1px -1px 1px rgba(255,255,255,0.7);
+            position: relative;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-purple-200 selection:text-purple-900 relative" oncontextmenu="return false;">
+
+    <!-- Animated Background Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-[128px] opacity-60 animate-blob"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-300 rounded-full mix-blend-multiply filter blur-[128px] opacity-60 animate-blob animation-delay-2000"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-[128px] opacity-50 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+
+    <!-- Navigation -->
+    <nav class="glass sticky top-0 z-40 w-full border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="navigate('beranda')">
+                    <span class="text-2xl">🧠</span>
+                    <span class="font-display font-bold text-xl tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-amber-500">SiskomX</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-2">
+                        <button onclick="navigate('beranda')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:text-cyan-600 hover:bg-slate-100 transition-colors active-nav text-slate-700">🏠 Beranda</button>
+                        <button onclick="navigate('materi')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:text-cyan-600 hover:bg-slate-100 transition-colors text-slate-700">📚 Materi</button>
+                        <button onclick="navigate('simulasi')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:text-cyan-600 hover:bg-slate-100 transition-colors text-slate-700">⚙️ Simulasi</button>
+                        <button onclick="navigate('evaluasi')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:text-cyan-600 hover:bg-slate-100 transition-colors text-slate-700">📝 Evaluasi</button>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-slate-500 hover:text-slate-900 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-slate-200 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 flex flex-col">
+                <button onclick="navigate('beranda'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">🏠 Beranda</button>
+                <button onclick="navigate('materi'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">📚 Materi Siskom</button>
+                <button onclick="navigate('simulasi'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">⚙️ Simulasi Alur</button>
+                <button onclick="navigate('evaluasi'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-100">📝 Evaluasi & Misi</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative">
+        
+        <!-- 1. BERANDA -->
+        <section id="beranda" class="content-section animate-fade-in space-y-12">
+            <div class="text-center space-y-6 py-12">
+                <div class="inline-block p-5 rounded-full bg-gradient-to-br from-cyan-100 to-purple-100 border border-purple-200 mb-4 animate-slide-up shadow-[0_0_30px_rgba(168,85,247,0.1)]">
+                    <span class="text-5xl animate-float inline-block">🚀</span>
+                </div>
+                <h1 class="font-display text-4xl md:text-6xl font-bold tracking-tight animate-slide-up leading-tight text-slate-900">
+                    Eksplorasi <br class="md:hidden"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-purple-500 to-fuchsia-600">Jeroan Komputermu</span>
+                </h1>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto animate-slide-up">
+                    Siap menjadi Detektif Komputer? Pahami konsep hardware, alur sistem dengan simulasi visual, lalu uji kemampuanmu dengan soal-soal berstandar HOTS!
+                </p>
+                <div class="animate-slide-up mt-8">
+                    <button onclick="navigate('evaluasi')" class="px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-bold hover:from-cyan-400 hover:to-purple-400 transition-all shadow-[0_4px_20px_rgba(168,85,247,0.3)] transform hover:scale-105">
+                        Mulai Evaluasi 🎯
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6 animate-slide-up">
+                <div class="glass-card p-6 rounded-2xl text-center group cursor-pointer" onclick="navigate('materi')">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">📚</div>
+                    <h3 class="font-display font-semibold text-lg mb-2 text-slate-900">Materi Lengkap</h3>
+                    <p class="text-sm text-slate-500">Pahami konsep hardware & software.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center group cursor-pointer" onclick="navigate('simulasi')">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">⚙️</div>
+                    <h3 class="font-display font-semibold text-lg mb-2 text-slate-900">Simulasi Sistem</h3>
+                    <p class="text-sm text-slate-500">Lihat visualisasi cara CPU bekerja.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MATERI SISKOM -->
+        <section id="materi" class="content-section hide-section animate-fade-in space-y-8">
+            <div class="text-center">
+                <h2 class="font-display text-3xl font-bold mb-2 text-slate-900">Pustaka <span class="text-cyan-600">Sirkuit</span></h2>
+                <p class="text-slate-500">Pelajari modul-modul berikut sebelum mengerjakan Evaluasi.</p>
+            </div>
+            <div id="materi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- 3. SIMULASI ALUR DATA -->
+        <section id="simulasi" class="content-section hide-section animate-fade-in space-y-8">
+            <div class="text-center">
+                <h2 class="font-display text-3xl font-bold mb-2 text-slate-900">Laboratorium <span class="text-amber-600">Simulasi</span></h2>
+                <p class="text-slate-500">Visualisasi siklus Input -> Proses -> Output.</p>
+            </div>
+            <div class="glass-card p-8 rounded-3xl border border-slate-200 max-w-4xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+                    <div id="sim-input" class="w-full md:w-1/3 glass p-6 rounded-2xl text-center border-2 border-slate-200 transition-colors duration-500 bg-white/50">
+                        <div class="text-5xl mb-3">⌨️</div>
+                        <h3 class="font-display font-bold text-lg text-slate-800">INPUT</h3>
+                    </div>
+                    <div class="hidden md:block w-16 h-2 data-line rounded-full" id="line-1"></div>
+                    
+                    <div id="sim-cpu" class="w-full md:w-1/3 glass p-6 rounded-2xl text-center border-2 border-slate-200 transition-colors duration-500 bg-white/50">
+                        <div class="text-5xl mb-3">🧠</div>
+                        <h3 class="font-display font-bold text-lg text-amber-600">CPU & RAM</h3>
+                    </div>
+                    <div class="hidden md:block w-16 h-2 data-line rounded-full" id="line-2"></div>
+
+                    <div id="sim-output" class="w-full md:w-1/3 glass p-6 rounded-2xl text-center border-2 border-slate-200 transition-colors duration-500 bg-white/50">
+                        <div class="text-5xl mb-3">🖥️</div>
+                        <h3 class="font-display font-bold text-lg text-cyan-600">OUTPUT</h3>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-4">
+                    <button onclick="runSimulation('keyboard')" class="px-6 py-2 rounded-lg bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 transition-all font-medium">🎹 Keyboard</button>
+                    <button onclick="runSimulation('mouse')" class="px-6 py-2 rounded-lg bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 transition-all font-medium">🖱️ Mouse</button>
+                </div>
+                <div class="mt-8 p-4 bg-slate-100 rounded-lg border border-slate-200 font-mono text-sm text-emerald-700 h-24 overflow-y-auto shadow-inner" id="sim-log">
+                    > Sistem idle...<br>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EVALUASI (25 SOAL HOTS BARU + REFLEKSI) -->
+        <section id="evaluasi" class="content-section hide-section animate-fade-in space-y-8">
+            <div class="text-center">
+                <h2 class="font-display text-3xl font-bold mb-2 text-slate-900">Evaluasi Akhir <span class="text-red-600">Sistem Komputer</span></h2>
+                <p class="text-slate-500">Uji pemahamanmu dengan 25 soal HOTS terbaru dan Jurnal Refleksi.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto glass-card rounded-2xl overflow-hidden relative">
+                <!-- Progress Bar -->
+                <div class="w-full h-1 bg-slate-200">
+                    <div id="form-progress" class="h-full bg-gradient-to-r from-cyan-500 to-amber-500 w-1/3 transition-all duration-300"></div>
+                </div>
+
+                <div class="p-4 sm:p-8">
+                    <form id="eval-form" onsubmit="submitForm(event)">
+                        
+                        <!-- STEP 1: Data Diri -->
+                        <div id="step-1" class="form-step animate-fade-in space-y-4">
+                            <h3 class="text-xl font-bold text-cyan-600 mb-6 border-b border-slate-200 pb-2">Tahap 1: Registrasi</h3>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap</label>
+                                <input type="text" id="input-nama" required class="w-full bg-white border border-slate-300 rounded-lg px-4 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition">
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <div class="w-full sm:w-1/2">
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">No Absen</label>
+                                    <input type="number" id="input-absen" required min="1" max="40" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition">
+                                </div>
+                                <div class="w-full sm:w-1/2">
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Kelas</label>
+                                    <select id="input-kelas" required class="w-full bg-white border border-slate-300 rounded-lg px-4 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition">
+                                        <option value="">Pilih Kelas</option>
+                                        <option value="X-A">X-A</option>
+                                        <option value="X-B">X-B</option>
+                                        <option value="X-C">X-C</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="pt-6 flex justify-end">
+                                <button type="button" onclick="goToQuiz()" class="px-6 py-2 bg-cyan-600 text-white font-bold rounded-lg hover:bg-cyan-500 transition shadow-md">Mulai Kuis ➡️</button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: 25 HOTS Questions (Single View) -->
+                        <div id="step-2" class="form-step hide-section animate-fade-in space-y-4">
+                            <!-- Header Info Soal & TIMER -->
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4 mb-4 gap-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-amber-600">Tahap 2: Uji Analisis (HOTS)</h3>
+                                    <span class="text-sm font-normal text-slate-600 bg-slate-100 px-3 py-1 rounded border border-slate-200 mt-2 inline-block">Soal <span id="current-q-num">1</span>/25</span>
+                                </div>
+                                <div class="text-right bg-red-50 p-3 rounded-lg border border-red-200 shadow-sm min-w-[120px]">
+                                    <span class="block text-xs text-red-800 font-bold uppercase mb-1 text-center">Sisa Waktu</span>
+                                    <span id="question-timer-text" class="block text-3xl font-display font-bold text-slate-800 text-center transition-colors">30s</span>
+                                </div>
+                            </div>
+
+                            <div class="text-sm text-amber-800 bg-amber-50 p-3 rounded-lg border border-amber-200 mb-4 flex justify-between items-center">
+                                <span>⚠️ <strong>Mode Anti-Cheat:</strong> Waktu 30 detik/soal. <strong>TIDAK BISA KEMBALI</strong> ke soal sebelumnya.</span>
+                            </div>
+                            
+                            <!-- Container Quiz (Menampilkan 1 Soal dgn Anti-Lens) -->
+                            <div id="quiz-container" class="min-h-[250px] transition-all relative"></div>
+
+                            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-slate-200 mt-4">
+                                <span id="quiz-progress-text" class="text-sm text-slate-500 font-bold">Terjawab: 0/25</span>
+                                <div class="space-x-2 flex">
+                                    <!-- Tombol Sebelumnya DIHAPUS untuk Anti-Cheat Waktu -->
+                                    <button type="button" id="btn-next-q" onclick="navigateQuestion(1)" class="px-8 py-3 bg-slate-800 text-white font-bold rounded-lg hover:bg-slate-700 transition shadow-md">Selanjutnya ➡️</button>
+                                    <button type="button" id="btn-finish-q" onclick="validateAndGoToRefleksi()" class="hidden px-8 py-3 bg-amber-500 text-white font-bold rounded-lg hover:bg-amber-600 transition shadow-md">Selesai & Lanjut Refleksi ➡️</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3: Refleksi -->
+                        <div id="step-3" class="form-step hide-section animate-fade-in space-y-4">
+                            <h3 class="text-xl font-bold text-emerald-600 mb-4 border-b border-slate-200 pb-2">Tahap 3: Jurnal Refleksi</h3>
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Setelah menyelesaikan modul dan evaluasi tadi, ceritakan secara singkat: <br><strong class="text-emerald-600 mt-1 inline-block">Apa 1 hal baru yang paling merubah cara pandangmu terhadap cara kerja komputer?</strong></label>
+                                <textarea id="input-refleksi" required rows="4" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition placeholder-slate-400" placeholder="Ketik refleksimu di sini..."></textarea>
+                            </div>
+                            <div class="pt-6 flex justify-end">
+                                <!-- Tombol Kembali ke Kuis Dihapus juga di sini agar konsisten tidak bisa mundur -->
+                                <button type="submit" class="px-8 py-3 bg-emerald-500 text-white font-bold rounded-lg hover:bg-emerald-600 transition shadow-[0_4px_15px_rgba(16,185,129,0.3)]" id="btn-submit">🚀 Submit Evaluasi Akhir</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Modal Materi Detail -->
+    <div id="modal-materi" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal('modal-materi')"></div>
+        <div class="glass-card w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl relative z-10 animate-slide-up border border-cyan-200 p-1 shadow-2xl">
+            <div class="bg-white rounded-xl p-6 sm:p-8">
+                <button onclick="closeModal('modal-materi')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 text-3xl leading-none transition">&times;</button>
+                <div id="modal-materi-content" class="pt-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Peringatan Anti-Cheat -->
+    <div id="modal-anticheat" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-md"></div>
+        <div class="glass-card w-full max-w-md rounded-2xl relative z-10 animate-fade-in border-2 border-red-500 p-6 text-center shadow-2xl">
+            <div class="text-6xl mb-4 animate-bounce">🚨</div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-2">Peringatan Pelanggaran!</h3>
+            <p class="text-slate-600 mb-2">Sistem mendeteksi Anda berpindah tab atau membuka aplikasi lain.</p>
+            <p class="text-red-600 font-bold mb-6 text-lg">Pelanggaran ke-<span id="anticheat-count">1</span>/2</p>
+            <div class="p-4 bg-red-50 rounded-lg border border-red-200 text-sm text-red-800 mb-6 text-left shadow-inner">
+                <strong>Aturan Ujian:</strong> Fokus pada layar ini. Jika pelanggaran mencapai 2 kali, ujian akan dihentikan dan dikumpulkan secara paksa dengan nilai saat ini.
+            </div>
+            <button onclick="closeModal('modal-anticheat')" class="px-6 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition w-full shadow-md">Saya Mengerti & Tidak Akan Mengulangi</button>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // --- BLOKIR SHORTCUT KEYBOARD COPY/PASTE/PRINT (Anti-Cheat) ---
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && (e.key === 'c' || e.key === 'v' || e.key === 'p' || e.key === 's' || e.key === 'u')) {
+                e.preventDefault();
+                showToast('Aksi diblokir oleh sistem keamanan!', 'error');
+            }
+        });
+
+        // --- 1. CONFIG & DATA ---
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmqiGAIjRACqz15gSf6z5Osf4EIM9Pal3qYjn_0CXSVpQz9V3KmrYlWzARBwzNAwSa/exec"; 
+
+        const QUESTIONS = [
+            { q: "Sebuah PC menyala, kipas berputar, tapi tidak ada tampilan di monitor dan terdengar bunyi *beep* panjang berulang dari motherboard. Berdasarkan alur POST, analisis masalahnya adalah...", opts: ["RAM bermasalah, kotor, atau tidak terpasang dengan benar.", "Prosesor terbakar akibat overheating.", "Hardisk rusak secara fisik pada piringannya.", "Sistem Operasi belum diinstal di partisi C.", "Power supply kekurangan daya untuk mengangkat VGA."], ans: 0 },
+            { q: "Laptop lama milikmu membutuhkan waktu hampir 3 menit untuk *booting* Windows. Kamu ingin mempercepatnya secara drastis dengan biaya paling efisien. Solusi perangkat keras apa yang paling tepat?", image: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", opts: ["Mengganti Hard Disk (HDD) mekanik dengan Solid State Drive (SSD).", "Menambah kapasitas RAM menjadi dua kali lipat.", "Membeli prosesor Intel Core i7 generasi terbaru.", "Menginstal ulang Windows ke versi 32-bit agar lebih ringan.", "Mengganti pasta termal CPU dan menambah kipas eksternal."], ans: 0 },
+            { q: "Saat membuka banyak tab browser dan aplikasi editing, laptop tiba-tiba melambat drastis, lalu lampu indikator Hardisk menyala terus-menerus tanpa henti. Fenomena teknis apa yang sedang terjadi?", opts: ["Sistem melakukan Paging/Swapping (menggunakan Hardisk sebagai Virtual Memory) karena RAM fisik sudah penuh.", "Prosesor mengalami *bottleneck* karena tidak mampu menerjemahkan instruksi.", "Virus jenis *Worm* sedang menggandakan diri di latar belakang.", "Terjadi *overheating* (panas berlebih) pada unit pengolah grafis (GPU).", "Kerusakan sektor fisik (Bad Sector) secara masif pada Hardisk mekanik."], ans: 0 },
+            { q: "Dua komputer terhubung dalam satu jaringan *switch* LAN, namun tidak bisa saling nge-ping. Saat dicek, IP komputer A adalah 192.168.1.5 dan komputer B adalah 192.168.2.5 dengan subnet mask 255.255.255.0. Penyebabnya adalah...", opts: ["Kedua komputer berada di segmen jaringan (subnet) yang berbeda.", "MAC Address dari kedua kartu jaringan (NIC) tersebut sama.", "Kabel LAN jenis *straight* yang digunakan terputus di tengah.", "Kedua komputer belum terkoneksi ke jaringan internet global.", "Switch mengalami kerusakan *hardware* pada lapisan Data Link."], ans: 0 },
+            { q: "Dibandingkan prosesor 4 Core 4 Thread, sebuah prosesor dengan arsitektur 8 Core 16 Thread pada kecepatan *clock* yang sama akan menunjukkan keunggulan performa paling signifikan saat menjalankan tugas...", opts: ["Melakukan *rendering* video 4K dan pemodelan animasi 3D kompleks.", "Mengetik dan memformat dokumen di Microsoft Word.", "Memutar musik MP3 dengan kualitas *High Resolution Audio*.", "Melakukan *browsing* untuk membaca artikel berbasis teks di Wikipedia.", "Mengerjakan perhitungan standar pada kalkulator bawaan Windows."], ans: 0 },
+            { q: "Untuk seorang kasir supermarket yang dituntut bekerja dengan kecepatan dan akurasi tinggi dalam memindai puluhan barang pelanggan setiap menitnya, perangkat *input* apa yang paling mutlak dibutuhkan?", image: "https://images.unsplash.com/photo-1607344645866-009c320c5abe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", opts: ["Barcode Scanner.", "Keyboard QWERTY mekanik.", "Layar sentuh kapasitif (Touchpad).", "Mouse gaming dengan tingkat presisi DPI tinggi.", "Microphone dengan sistem *Voice Recognition* (pengenalan suara)."], ans: 0 },
+            { q: "Sebuah sekolah ingin menekan anggaran biaya lisensi *software* untuk 100 komputernya tanpa melanggar hukum (ilegal), namun tetap bisa digunakan untuk mengetik dokumen dan presentasi. Keputusan paling tepat adalah...", opts: ["Beralih menggunakan OS Linux dan aplikasi LibreOffice/OpenOffice.", "Membajak OS Windows dan menggunakan *crack* untuk Microsoft Office.", "Membeli lisensi Windows orisinal namun memakai LibreOffice gratis.", "Memaksa siswa kembali menggunakan mesin tik manual.", "Membeli 100 laptop baru yang harganya sudah sepaket dengan lisensi OS."], ans: 0 },
+            { q: "Seorang desainer grafis mengeluh *software* editornya sangat patah-patah (*lag*) saat memberi efek *blur* pada kanvas beresolusi super tinggi, padahal ia sudah menggunakan RAM 32GB dan CPU Intel i9. Komponen apa yang kemungkinan menjadi 'bottleneck'?", opts: ["Ia menggunakan Kartu Grafis (GPU) terintegrasi bawaan prosesor yang sangat lemah.", "Kapasitas Hardisk untuk menyimpan sistem operasi sudah penuh.", "Resolusi warna pada monitor terlalu canggih untuk ditangani kabel.", "Kabel *Power Supply* ke stop kontak kurang menyalurkan tegangan listrik.", "Tidak ada koneksi internet yang stabil untuk memproses *cloud rendering*."], ans: 0 },
+            { q: "Server sebuah bank memasang dua unit hardisk yang diatur dalam mode RAID-1 (*Mirroring*). Apa tujuan utama dari konfigurasi perangkat keras ini?", opts: ["Mencegah kehilangan data secara total jika salah satu hardisk mengalami kerusakan fisik.", "Meningkatkan kapasitas penyimpanan data server menjadi dua kali lipat secara otomatis.", "Mempercepat kinerja komputer saat mengakses sistem antarmuka basis data.", "Menghemat penggunaan daya listrik agar server tidak cepat panas (*overheat*).", "Melindungi server dari serangan peretas (*hacker*) atau penyusupan virus dari luar."], ans: 0 },
+            { q: "Kamu diminta untuk merakit sebuah PC *Home Theater* (HTPC) yang akan diletakkan di ruang tamu menyatu dengan TV. Karena ruangnya sempit (seukuran kotak sepatu), tipe ukuran fisik (*Form Factor*) Motherboard apa yang WAJIB kamu pilih?", image: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", opts: ["Mini-ITX.", "ATX Standar.", "Micro-ATX.", "Extended-ATX (E-ATX).", "Motherboard Server seri Dual-Socket."], ans: 0 },
+            { q: "Setelah sukses menginstal ulang Windows versi terbaru, pengguna bingung karena tampilan layarnya membesar (resolusi rendah, ikon buram) dan sistem tidak bisa mengeluarkan suara sama sekali. Langkah vital yang terlewat adalah...", opts: ["Belum menginstal perangkat lunak *Driver* untuk VGA dan kartu Audio.", "Monitor yang digunakan harus diganti dengan yang mendukung resolusi 4K.", "Komputer tersebut masih kekurangan kapasitas memori RAM.", "Windows belum diaktivasi menggunakan lisensi orisinal (*Product Key*).", "Pengguna lupa memperbarui (*update*) versi BIOS pada Motherboard."], ans: 0 },
+            { q: "Setiap kali komputer kuno milik sekolah dinyalakan, selalu muncul pesan peringatan 'CMOS Checksum Error' berlayar hitam, dan jam sistem selalu *reset* kembali ke tanggal 1 Januari 2005. Tindakan *troubleshooting* paling tepat adalah...", opts: ["Membuka *casing* CPU dan mengganti baterai kancing CMOS (CR2032) di Motherboard dengan yang baru.", "Melakukan instalasi ulang Sistem Operasi secara total dari *Flashdisk*.", "Memindai seluruh isi *hardisk* menggunakan perangkat lunak Antivirus paling mutakhir.", "Mencabut sekeping RAM yang lama dan menggantinya dengan modul RAM yang baru.", "Membersihkan debu tebal yang menempel pada kipas pendingin (*heatsink*) prosesor."], ans: 0 },
+            { q: "Di dalam hirarki memori komputer, L1 Cache adalah memori dengan kecepatan baca-tulis paling tinggi. Namun, mengapa kapasitas L1 Cache selalu dibuat sangat kecil (hanya hitungan Kilobyte) dibandingkan RAM yang mencapai satuan Gigabyte?", opts: ["Karena sirkuit L1 Cache terintegrasi langsung di dalam inti *die* prosesor menggunakan transistor tipe SRAM yang biaya produksinya sangat mahal dan memakan banyak ruang fisik cip.", "Karena L1 Cache didesain hanya untuk menyimpan baris kode Sistem Operasi, bukan aplikasi pengguna.", "Karena teknologi manufaktur memori saat ini belum mampu menciptakan L1 Cache dengan kapasitas di atas 1 Megabyte.", "Karena RAM akan menolak beroperasi secara sinkron jika ukuran Cache prosesor terlalu besar dan menyaingi kecepatannya.", "Karena sirkuit memori Cache tidak membutuhkan daya listrik sama sekali untuk menyimpan data instruksi."], ans: 0 },
+            { q: "Saat membuka aplikasi gratisan, muncul jendela iklan dengan tombol 'Tutup' yang transparan dan seukuran debu, sementara tombol 'Download Iklan' dibuat kedap-kedip menutupi setengah layar. Konsep antarmuka ini dikenal sebagai...", opts: ["Praktik *Dark Pattern* yang sengaja didesain untuk menjebak psikologis dan memanipulasi klik pengguna.", "Implementasi *Responsive Web Design* yang beradaptasi dengan resolusi layar perangkat.", "Prinsip estetika UI bernuansa *Minimalist Design* yang sedang tren saat ini.", "Penerapan murni dari *Command Line Interface* berbasis elemen grafis.", "Pendekatan ergonomi kognitif untuk meningkatkan *User Experience* secara drastis."], ans: 0 },
+            { q: "Laptop ultrathin (*ultrabook*) keluaran terbaru seringkali membuang port HDMI dan USB Type-A besar demi ketipisan bodi, dan hanya menyisakan dua buah *port* USB Type-C (Thunderbolt). Jika kita harus melakukan presentasi menggunakan proyektor HDMI tua dan membaca Flashdisk secara bersamaan, solusinya adalah...", opts: ["Membeli dan menyambungkan aksesoris USB-C *Dongle* / Multiport Hub.", "Memotong secara fisik ujung kabel proyektor lalu menyoldernya ke pin konektor laptop.", "Mengirim sinyal video secara nirkabel (*Bluetooth*) ke proyektor lawas tersebut.", "Membatalkan presentasi karena secara teknis arsitektur perangkat kerasnya sudah tidak kompatibel mutlak.", "Menginstal emulator port virtual pada sistem operasi Windows/Mac."], ans: 0 },
+            { q: "Seorang karyawan perusahaan panik karena tiba-tiba seluruh dokumen Word dan Excel miliknya di komputer tidak bisa dibuka, ekstensinya berubah aneh menjadi `.enc`, dan muncul teks peringatan yang menuntut pembayaran mata uang Kripto untuk memulihkan file tersebut. Ini adalah ulah *malware* jenis...", opts: ["Ransomware.", "Adware (Advertising Malware).", "Spyware (Aplikasi Pengintip).", "Trojan Horse.", "Keylogger (Perekam ketikan tombol)."], ans: 0 },
+            { q: "Faktanya, satu inti CPU (Core) murni hanya dapat mengeksekusi satu buah instruksi dalam satu sepersekian detik. Namun, kita merasa bisa mendengarkan lagu di Spotify sambil mengetik di Word dan *download* file di Chrome secara bersamaan tanpa putus. Konsep OS apa yang bekerja layaknya ilusi optik ini?", opts: ["Multitasking menggunakan teknik *Time-Sharing* (pergantian penjadwalan pemakaian CPU yang sangat ekstrim cepatnya).", "Overclocking sirkuit logika otomatis pada Motherboard untuk melipatgandakan ruang memori.", "Penggunaan *Virtual Memory* untuk memaksa hardisk bertindak sebagai asisten prosesor sekunder.", "Sistem *Booting* Paralel yang memecah kernel menjadi tiga bagian berbeda.", "Sistem kompresi instruksi biner *real-time* yang merapatkan bit data sebelum masuk ke prosesor."], ans: 0 },
+            { q: "Kamu sedang mencoba mentransfer (*copy*) file film mentah berukuran 6GB dari laptop ke dalam sebuah *Flashdisk* berkapasitas kosong 16GB, namun terus-menerus digagalkan oleh sistem dengan pesan error 'File is too large for the destination file system'. Alasan paling teknis atas kasus ini adalah...", opts: ["Flashdisk tersebut diformat dengan sistem file FAT32 yang memiliki limitasi absolut batas maksimal 4GB untuk satu buah file tunggal.", "Sistem mendeteksi bahwa Flashdisk tersebut terinfeksi oleh virus yang memakan sisa ruang kosong secara gaib.", "Konektor fisik port USB pada laptop mengalami kerusakan akibat korosi/karat.", "Memori RAM pada komputer tidak cukup besar untuk menahan laju transit data *copy-paste* berukuran 6GB.", "Chip penyimpanan di dalam Flashdisk tersebut adalah barang bajakan yang memanipulasi informasi kapasitasnya."], ans: 0 },
+            { q: "PC Gaming rakitan baru milik seorang *gamer* mendadak selalu mati secara otomatis (*shutdown* paksa) tepat 15 menit setiap kali ia memainkan game kelas berat bertaraf AAA. Suhu kamarnya menggunakan AC (normal). Analisis *hardware* paling logis atas misteri ini menunjuk pada...", opts: ["Pemasangan blok *Heatsink* CPU yang tidak rapat, atau perakit lupa mengoleskan pasta termal penghantar panas.", "Tegangan daya listrik dari PLN ke rumah yang sangat tidak stabil dan selalu naik turun tiba-tiba.", "Game yang ia mainkan adalah versi bajakan yang mengandung baris kode untuk merusak sistem secara fisik.", "Sistem tidak mengenali keberadaan RAM sehingga memutus arus daya secara preventif.", "Sistem operasi Windows 11 yang digunakan belum diaktivasi menggunakan lisensi resmi."], ans: 0 },
+            { q: "Seseorang membeli keping SSD NVMe M.2 generasi terbaru (PCIe Gen 4) untuk menaikkan kecepatan laptop *gaming* lamanya. Saat ditancapkan, ia masuk secara pas ke slot di *Motherboard*, tapi anehnya SSD ini sama sekali tidak terdeteksi di dalam menu sistem dasar. Apa langkah pertama yang wajib dicoba sang teknisi?", opts: ["Melakukan *Update* versi *Firmware* BIOS/UEFI *Motherboard* ke rilisan terbaru via *website* pabrikan.", "Membongkar paksa stiker garansi SSD tersebut untuk mengecek keretakan fisik di sirkuitnya.", "Langsung melakukan format ulang dan menginstal ulang Windows 10 ke *hardisk* yang lama.", "Membongkar *Power Supply* untuk memodifikasi keluaran kabel tegangan *watt*-nya secara manual.", "Menyerah dan mengganti prosesor laptop yang disolder permanen dengan yang baru."], ans: 0 },
+            { q: "Seorang atlet *e-Sports* murka karena karakter game-nya sering *teleport* / jalan di tempat (Ping sangat tinggi/merah), padahal saat diuji coba (Speedtest), kecepatan unduh koneksi internet rumahnya tembus 200 Mbps! Analisis teknis atas ironi jaringan ini menyimpulkan bahwa...", opts: ["Koneksi tersebut memang memiliki *Bandwidth* (jalur pipa) yang sangat lebar untuk unduhan, tetapi kualitas *Latency* (waktu tempuh bolak-balik data/Ping)-nya sangat buruk akibat *routing* jaringan penyedia layanan.", "Kecepatan murni 200 Mbps secara hierarki masih tergolong lambat dan belum memenuhi standar minimal industri *gaming* modern.", "Kartu Grafis (GPU) miliknya mengalami malfungsi sehingga memperlambat penangkapan sinyal Wi-Fi.", "Hardisk mekanik di PC-nya mengalami fragmentasi sektor data yang luar biasa parah.", "Kuota paket internet berlangganan sistem prabayarnya kebetulan baru saja habis secara sistem."], ans: 0 },
+            { q: "Seorang sultan merakit PC kasta tertinggi berisi komponen buas (Prosesor Intel Core i9, VGA NVIDIA RTX 4090, RAM 64GB DDR5). Demi berhemat, ia membeli kotak *Power Supply* (PSU) murah seharga 100 ribu Rupiah yang tidak bermerek dengan klaim stiker daya palsu. Risiko terburuk yang mengancam rakitan PC ini adalah...", image: "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", opts: ["Terjadinya lonjakan daya tak terkendali karena beban melampaui sirkuit murah, menyebabkan PSU meledak, terbakar, dan menghanguskan komponen mahal lainnya di *Motherboard*.", "Komputer secara perlahan akan berubah sistem imunitasnya menjadi kebal terhadap segala serangan varian virus Trojan baru.", "Kecepatan *bandwidth* koneksi *router* Wi-Fi rumah akan tersedot habis dan melambat drastis.", "Sistem Operasi Windows 11 akan *downgrade* secara otomatis menjadi sistem operasi basis DOS demi menyelamatkan voltase.", "Kapasitas chip RAM akan menyusut meleleh terpotong menjadi setengahnya akibat gelombang elektromagnetik PSU."], ans: 0 },
+            { q: "Konvensi industri IT profesional menyarankan strategi *Backup* Data 'Aturan 3-2-1'. Aturan ini mengamanatkan untuk memiliki minimal 3 salinan data penting, yang disimpan pada 2 jenis media yang berbeda, dan diwajibkan 1 salinan sisanya disimpan di...", opts: ["Lokasi fisik yang benar-benar berbeda (*Off-site* / Layanan *Cloud Database* jarak jauh) sebagai mitigasi bencana alam, perampokan, atau kebakaran gedung.", "Dalam sebuah *Flashdisk* kecil yang terus menerus diletakkan di saku celana kemanapun pergi.", "Dalam sebuah *folder* yang diubah mode atributnya menjadi *Hidden* (Tersembunyi) pada partisi Hardisk yang sama.", "Di dalam direktori *Recycle Bin* OS agar mudah dipulihkan dengan satu kali klik kapanpun dibutuhkan.", "Dicetak (*print*) menjadi ribuan lembar kertas HVS dan disimpan rapi di laci meja kerja direktur."], ans: 0 },
+            { q: "Ketika kamu dan teman sekelasmu secara bersama-sama mengedit tugas esai yang sama secara *real-time* menggunakan layanan Google Docs lewat *browser*, secara teknis kamu sedang memanfaatkan aristektur layanan *Cloud Computing* dengan model...", opts: ["SaaS (Software as a Service - Perangkat Lunak Berbasis Layanan).", "IaaS (Infrastructure as a Service - Infrastruktur Fisik Berbasis Layanan).", "PaaS (Platform as a Service - Platform Pengembang Berbasis Layanan).", "DaaS (Desktop as a Service - PC Virtual Berbasis Layanan).", "NaaS (Network as a Service - Jaringan Routing Berbasis Layanan)."], ans: 0 },
+            { q: "Komputer Klasik mengolah informasi dalam bentuk 'Bit' yang kaku (bernilai eksklusif 0 *atau* 1). Sebaliknya, arsitektur Komputer Kuantum (*Quantum Computing*) beroperasi menggunakan partikel 'Qubit' yang tunduk pada hukum fisika kuantum superposisi, yang berarti...", opts: ["Sebuah Qubit dapat memiliki status bernilai 0, 1, atau bahkan kombinasi nilai keduanya secara bersamaan dalam satu waktu, memungkinkannya mengevaluasi jutaan probabilitas algoritma secara paralel.", "Qubit sama sekali tidak membutuhkan suplai energi gelombang elektromagnetik maupun kelistrikan untuk menjaga kestabilan datanya.", "Komputer Kuantum di masa depan pasti dapat dikecilkan ukurannya hingga bisa disuntikkan menyatu dengan sel darah manusia.", "Tumpukan Qubit tersebut dijamin oleh hukum sains tidak akan pernah bisa diretas algoritma keamanannya oleh peretas seumur hidup.", "Arsitektur Kuantum diciptakan semata-mata untuk menghasilkan tingkat render grafis game *Virtual Reality* (VR) paling realistis setara dunia nyata."], ans: 0 }
+        ];
+
+        const MATERI_DATA = [
+            { 
+                id: 1, 
+                title: "Perangkat Keras & Otak Komputer", 
+                icon: "🧠", 
+                summary: "Fungsi CPU, RAM, ROM, Storage, dan Bus.", 
+                detail: `
+                    <div class="relative w-full h-48 md:h-64 mb-6 rounded-xl overflow-hidden shadow-lg group">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="[Image of Motherboard]" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="px-3 py-1 bg-cyan-600/90 text-white text-xs font-bold rounded-full backdrop-blur-sm shadow-sm">Hardware</span>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600 mb-3">Pondasi Fisik Komputer</h4>
+                    <p class="text-slate-600 mb-4 leading-relaxed">Komputer bukan sulap. Intinya ada pada kolaborasi perangkat keras utama:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 hover:border-amber-400/50 hover:shadow-md transition">
+                            <strong class="text-amber-600 text-base block mb-1">⚡ Prosesor (CPU)</strong>
+                            <span class="text-slate-600">Otak utama yang menghitung dan mengeksekusi instruksi. Terdiri dari ALU dan Control Unit.</span>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 hover:border-cyan-400/50 hover:shadow-md transition">
+                            <strong class="text-cyan-600 text-base block mb-1">📝 RAM (Memori)</strong>
+                            <span class="text-slate-600">Meja kerja super cepat namun pelupa (Volatile). Data hilang jika listrik mati.</span>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 hover:border-purple-400/50 hover:shadow-md transition">
+                            <strong class="text-purple-600 text-base block mb-1">🗄️ Storage (HDD/SSD)</strong>
+                            <span class="text-slate-600">Lemari arsip permanen (Non-volatile). SSD jauh lebih cepat karena menggunakan Flash NAND.</span>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 hover:border-emerald-400/50 hover:shadow-md transition">
+                            <strong class="text-emerald-600 text-base block mb-1">🗺️ Motherboard</strong>
+                            <span class="text-slate-600">Papan sirkuit utama tempat semua komponen saling berkomunikasi melalui jalur <i>Bus</i>.</span>
+                        </div>
+                    </div>
+                ` 
+            },
+            { 
+                id: 2, 
+                title: "Siklus Fetch-Decode-Execute", 
+                icon: "🔄", 
+                summary: "Bagaimana CPU memproses instruksi.", 
+                detail: `
+                    <h4 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-fuchsia-600 mb-4">Cara Kerja Jantung Komputer</h4>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Setiap klik mouse yang kamu lakukan diproses melalui siklus mesin (Machine Cycle) dengan kecepatan milyaran kali per detik (GHz).</p>
+                    
+                    <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-inner mb-6 relative overflow-hidden">
+                        <div class="absolute w-full h-1 top-1/2 left-0 bg-slate-200 transform -translate-y-1/2"></div>
+                        <div class="absolute w-1/2 h-1 top-1/2 left-0 data-line active transform -translate-y-1/2"></div>
+                        
+                        <div class="flex justify-between relative z-10 text-center text-xs sm:text-sm font-bold">
+                            <div class="bg-white border-2 border-cyan-500 p-3 rounded-lg shadow-sm text-slate-800">1. FETCH<br><span class="font-normal text-slate-500 text-[10px]">Ambil Data</span></div>
+                            <div class="bg-white border-2 border-purple-500 p-3 rounded-lg shadow-sm text-slate-800">2. DECODE<br><span class="font-normal text-slate-500 text-[10px]">Terjemahkan</span></div>
+                            <div class="bg-white border-2 border-amber-500 p-3 rounded-lg shadow-sm text-slate-800">3. EXECUTE<br><span class="font-normal text-slate-500 text-[10px]">Eksekusi</span></div>
+                            <div class="bg-white border-2 border-emerald-500 p-3 rounded-lg shadow-sm text-slate-800">4. STORE<br><span class="font-normal text-slate-500 text-[10px]">Simpan</span></div>
+                        </div>
+                    </div>
+
+                    <ol class="list-decimal pl-5 text-slate-700 space-y-2 bg-slate-50 p-5 rounded-lg border border-slate-200">
+                        <li><b>Fetch:</b> Control Unit pada CPU mengambil instruksi/data dari RAM.</li>
+                        <li><b>Decode:</b> Instruksi biner diterjemahkan menjadi perintah yang dipahami sirkuit.</li>
+                        <li><b>Execute:</b> ALU (Arithmetic Logic Unit) mengeksekusi perhitungan matematika/logika.</li>
+                        <li><b>Store:</b> Hasil eksekusi disimpan kembali ke memori atau Register.</li>
+                    </ol>
+                ` 
+            },
+            { 
+                id: 3, 
+                title: "Sistem Operasi (OS)", 
+                icon: "🎛️", 
+                summary: "Manajemen hardware dan jembatan aplikasi.", 
+                detail: `
+                    <div class="relative w-full h-48 md:h-56 mb-6 rounded-xl overflow-hidden shadow-lg group">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="px-3 py-1 bg-emerald-600/90 text-white text-xs font-bold rounded-full backdrop-blur-sm shadow-sm">Software System</span>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold text-emerald-600 mb-3">Sang "Mandor" Komputer</h4>
+                    <p class="text-slate-600 mb-4 leading-relaxed">Tanpa OS (Windows, Linux, macOS, Android), komputer hanyalah tumpukan besi mati. OS adalah perangkat lunak sistem utama yang mengelola semua sumber daya.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                            <span class="text-xl">🚦</span>
+                            <div>
+                                <strong class="text-slate-900 block">Process Management</strong>
+                                <span class="text-sm text-slate-600">Menentukan aplikasi mana yang boleh menggunakan CPU dan berapa lama.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-lg">
+                            <span class="text-xl">🗂️</span>
+                            <div>
+                                <strong class="text-slate-900 block">Memory & File Management</strong>
+                                <span class="text-sm text-slate-600">Membagi ruang RAM untuk aplikasi agar tidak crash, serta mengatur struktur folder di hardisk.</span>
+                            </div>
+                        </div>
+                    </div>
+                ` 
+            },
+            { 
+                id: 4, 
+                title: "Interaksi Manusia & Komputer", 
+                icon: "🤝", 
+                summary: "Prinsip UI/UX dan Ergonomi.", 
+                detail: `
+                    <div class="relative w-full h-48 md:h-56 mb-6 rounded-xl overflow-hidden shadow-lg group">
+                        <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="[Image of UI UX Design]" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent"></div>
+                    </div>
+                    <h4 class="text-xl font-bold text-purple-600 mb-3">UI/UX dan HCI</h4>
+                    <p class="text-slate-600 leading-relaxed mb-4">Interaksi Manusia dan Komputer (IMK) memastikan teknologi dapat digunakan dengan nyaman, efisien, dan tidak membuat frustrasi.</p>
+                    <ul class="list-disc pl-5 text-slate-700 space-y-2 mb-4 bg-slate-50 border border-slate-200 p-4 rounded-lg">
+                        <li><b>CLI (Command Line):</b> Interaksi berbasis teks. Sangat cepat untuk programmer, namun sulit bagi awam.</li>
+                        <li><b>GUI (Graphical):</b> Menggunakan ikon, kursor, dan jendela visual. Lebih ramah pengguna (User-Friendly).</li>
+                        <li><b>Dark Pattern:</b> Praktik desain antarmuka yang buruk, sengaja menjebak pengguna (misal: tombol 'Cancel Subscription' yang disembunyikan).</li>
+                    </ul>
+                ` 
+            },
+            { 
+                id: 5, 
+                title: "Troubleshooting Detektif", 
+                icon: "🕵️", 
+                summary: "Analisis logis masalah komputer.", 
+                detail: `
+                    <div class="relative w-full h-48 md:h-56 mb-6 rounded-xl overflow-hidden shadow-lg group border border-red-200">
+                        <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 mix-blend-multiply opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-red-900/10 to-transparent"></div>
+                    </div>
+                    <h4 class="text-xl font-bold text-red-600 mb-3">Seni Memecahkan Masalah</h4>
+                    <p class="text-slate-600 mb-4">Sebagai detektif komputer, kamu tidak asal menebak. Kamu menganalisis gejala berdasarkan fungsi setiap komponen perangkat keras:</p>
+                    <div class="space-y-3 text-sm">
+                        <div class="bg-red-50 border border-red-200 p-4 rounded-lg">
+                            <strong class="text-red-700">🚨 Kasus: Komputer Sangat Lemot / Freeze</strong><br>
+                            <span class="text-slate-700">Kemungkinan: RAM penuh atau CPU mengalami Thermal Throttling (Kepanasan).</span>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg">
+                            <strong class="text-blue-700">🖥️ Kasus: Nyala Tapi Layar Gelap (No Display)</strong><br>
+                            <span class="text-slate-700">Kemungkinan: RAM kotor/longgar, Kabel Monitor rusak, atau VGA Card bermasalah.</span>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg">
+                            <strong class="text-slate-800">📀 Kasus: Pesan "Boot Device Not Found"</strong><br>
+                            <span class="text-slate-700">Kemungkinan: Kabel hardisk/SSD terlepas, rusak secara fisik, atau OS korup/hilang.</span>
+                        </div>
+                    </div>
+                ` 
+            }
+        ];
+
+        let currentScore = 0;
+        let activeQuestions = [];
+        let currentQIndex = 0;
+        let userAnswers = [];
+
+        // State & Logika Anti-Cheat Waktu & Visibilitas
+        let cheatCount = 0;
+        let isQuizActive = false;
+        let antiCheatCooldown = false;
+        let questionTimeLeft = 30;
+        let timerInterval;
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && isQuizActive) triggerAntiCheat();
+        });
+        window.addEventListener("blur", () => {
+            if (isQuizActive) triggerAntiCheat();
+        });
+
+        // --- 2. INITIALIZATION & NAVIGATION ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMateri();
+        });
+
+        function navigate(sectionId) {
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hide-section'));
+            document.getElementById(sectionId).classList.remove('hide-section');
+            
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('text-cyan-600', 'bg-slate-100'));
+            const activeBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => {
+                return b.textContent.toLowerCase().includes(sectionId.substring(0,4));
+            });
+            if(activeBtn) activeBtn.classList.add('text-cyan-600', 'bg-slate-100');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // --- 3. MATERI & MODAL ---
+
+        function renderMateri() {
+            const container = document.getElementById('materi-grid');
+            container.innerHTML = '';
+            MATERI_DATA.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `glass-card p-6 rounded-2xl cursor-pointer flex flex-col h-full animate-slide-up hover:border-cyan-300 transition-colors`;
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.onclick = () => openMateriModal(item.id);
+                card.innerHTML = `
+                    <div class="text-4xl mb-4 bg-slate-50 w-16 h-16 rounded-xl flex items-center justify-center border border-slate-200 shadow-sm">${item.icon}</div>
+                    <h3 class="font-display font-semibold text-xl mb-2 flex-grow text-slate-900">${item.title}</h3>
+                    <p class="text-sm text-slate-500 border-t border-slate-200 pt-4">${item.summary}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openMateriModal(id) {
+            const data = MATERI_DATA.find(d => d.id === id);
+            document.getElementById('modal-materi-content').innerHTML = `
+                <div class="flex items-center gap-4 mb-4 pb-4 border-b border-slate-200">
+                    <div class="text-4xl md:text-5xl">${data.icon}</div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-slate-900">${data.title}</h2>
+                </div>
+                <div class="max-w-none text-slate-700 leading-relaxed text-sm md:text-base">
+                    ${data.detail}
+                </div>
+            `;
+            document.getElementById('modal-materi').classList.remove('hidden');
+            document.getElementById('modal-materi').classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.getElementById(modalId).classList.remove('flex');
+        }
+
+        // --- 4. SIMULASI ALUR ---
+
+        function runSimulation(type) {
+            const [inputBox, cpuBox, outputBox] = [document.getElementById('sim-input'), document.getElementById('sim-cpu'), document.getElementById('sim-output')];
+            const [line1, line2] = [document.getElementById('line-1'), document.getElementById('line-2')];
+            
+            [inputBox, cpuBox, outputBox].forEach(b => b.className = b.className.replace(/border-cyan-\w+|border-amber-\w+|border-emerald-\w+|bg-\w+-\d+\/\d+/g, 'border-slate-200 bg-white/50'));
+            [line1, line2].forEach(l => l.classList.remove('active'));
+
+            let msg = type === 'keyboard' ? 'Mengetik dokumen...' : 'Klik menu sistem...';
+            addLog(`[System] Sinyal Interupsi diterima dari ${type.toUpperCase()}.`);
+
+            inputBox.classList.remove('border-slate-200');
+            inputBox.classList.add('border-cyan-400', 'bg-cyan-50');
+            line1.classList.add('active');
+
+            setTimeout(() => {
+                inputBox.classList.add('border-slate-200', 'bg-white/50');
+                inputBox.classList.remove('border-cyan-400', 'bg-cyan-50');
+                line1.classList.remove('active');
+                
+                cpuBox.classList.remove('border-slate-200');
+                cpuBox.classList.add('border-amber-400', 'bg-amber-50');
+                line2.classList.add('active');
+                addLog(`[CPU] Cycle: Fetch -> Decode -> Execute (${msg})`);
+
+                setTimeout(() => {
+                    cpuBox.classList.add('border-slate-200', 'bg-white/50');
+                    cpuBox.classList.remove('border-amber-400', 'bg-amber-50');
+                    line2.classList.remove('active');
+
+                    outputBox.classList.remove('border-slate-200');
+                    outputBox.classList.add('border-emerald-400', 'bg-emerald-50');
+                    addLog(`[Output] Menampilkan pembaruan UI di Monitor.`);
+
+                    setTimeout(() => {
+                        outputBox.classList.add('border-slate-200', 'bg-white/50');
+                        outputBox.classList.remove('border-emerald-400', 'bg-emerald-50');
+                        addLog(`[System] Selesai.<br>---`);
+                    }, 1200);
+                }, 1200);
+            }, 800);
+        }
+
+        function addLog(text) {
+            const log = document.getElementById('sim-log');
+            log.innerHTML += `> ${text}<br>`;
+            log.scrollTop = log.scrollHeight;
+        }
+
+        // --- 5. EVALUASI (RANDOMIZER, TIMER, SCORING) ---
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function prepareQuiz() {
+            let clonedQs = JSON.parse(JSON.stringify(QUESTIONS));
+            shuffleArray(clonedQs);
+
+            activeQuestions = clonedQs.map(q => {
+                let correctOptStr = q.opts[q.ans]; 
+                let shuffledOpts = [...q.opts];
+                shuffleArray(shuffledOpts); 
+
+                let newAnsIdx = shuffledOpts.indexOf(correctOptStr);
+
+                return {
+                    q: q.q,
+                    image: q.image, 
+                    opts: shuffledOpts,
+                    ans: newAnsIdx 
+                };
+            });
+
+            userAnswers = new Array(activeQuestions.length).fill(null);
+            currentQIndex = 0;
+        }
+
+        function goToQuiz() {
+            if(!document.getElementById('input-nama').value || !document.getElementById('input-absen').value || !document.getElementById('input-kelas').value) {
+                showToast('Harap lengkapi Identitas Agen!', 'error'); return;
+            }
+            isQuizActive = true; 
+            cheatCount = 0;
+
+            prepareQuiz(); 
+            renderSingleQuestion(); 
+            updateQuizProgress(); 
+            prevStep(2); 
+            startQuestionTimer(); // Mulai Timer Kiamat
+        }
+
+        // --- LOGIKA TIMER PER SOAL ---
+        function startQuestionTimer() {
+            clearInterval(timerInterval);
+            questionTimeLeft = 30; // 30 Detik per soal
+            updateTimerUI();
+            
+            timerInterval = setInterval(() => {
+                questionTimeLeft--;
+                updateTimerUI();
+                
+                if (questionTimeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    autoNextQuestion();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const timerEl = document.getElementById('question-timer-text');
+            timerEl.innerText = questionTimeLeft + 's';
+            
+            if (questionTimeLeft <= 10) {
+                timerEl.classList.add('text-red-600', 'animate-pulse');
+                timerEl.classList.remove('text-slate-800');
+            } else {
+                timerEl.classList.add('text-slate-800');
+                timerEl.classList.remove('text-red-600', 'animate-pulse');
+            }
+        }
+
+        function autoNextQuestion() {
+            showToast('Waktu Habis! Lanjut ke soal berikutnya.', 'error');
+            if (currentQIndex === activeQuestions.length - 1) {
+                validateAndGoToRefleksi(); 
+            } else {
+                navigateQuestion(1);
+            }
+        }
+
+        function renderSingleQuestion() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            document.getElementById('current-q-num').innerText = currentQIndex + 1;
+
+            const q = activeQuestions[currentQIndex];
+            const div = document.createElement('div');
+            
+            // Ditambahkan class no-select dan anti-lens di sini
+            div.className = 'bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-sm animate-fade-in transition-all no-select anti-lens overflow-hidden';
+
+            let optsHTML = q.opts.map((opt, oIndex) => {
+                let isChecked = userAnswers[currentQIndex] === oIndex ? 'checked' : '';
+                return `
+                <label class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors border border-transparent has-[:checked]:border-amber-400 has-[:checked]:bg-amber-50 relative z-20">
+                    <input type="radio" name="q_active" value="${oIndex}" onchange="saveAnswer(${oIndex})" ${isChecked} class="mt-1 flex-shrink-0 w-4 h-4 text-amber-500 bg-white border-slate-300 focus:ring-amber-500 focus:ring-2">
+                    <span class="text-sm text-slate-700 leading-tight anti-lens-text">${opt}</span>
+                </label>
+            `}).join('');
+
+            let imageHTML = '';
+            if (q.image) {
+                imageHTML = `
+                <div class="mb-5 rounded-xl overflow-hidden border border-slate-200 shadow-md relative group z-20">
+                    <img src="${q.image}" alt="" class="w-full h-48 md:h-64 object-cover transform group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent pointer-events-none"></div>
+                </div>`;
+            }
+
+            div.innerHTML = `
+                ${imageHTML}
+                <p class="font-medium text-slate-900 mb-5 leading-relaxed text-lg anti-lens-text relative z-20"><span class="text-cyan-600 font-bold">${currentQIndex + 1}.</span> ${q.q}</p>
+                <div class="space-y-2">${optsHTML}</div>
+            `;
+            container.appendChild(div);
+
+            if (currentQIndex === activeQuestions.length - 1) {
+                document.getElementById('btn-next-q').classList.add('hidden');
+                document.getElementById('btn-finish-q').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next-q').classList.remove('hidden');
+                document.getElementById('btn-finish-q').classList.add('hidden');
+            }
+        }
+
+        function saveAnswer(optIndex) {
+            userAnswers[currentQIndex] = optIndex;
+            updateQuizProgress();
+        }
+
+        function navigateQuestion(direction) {
+            currentQIndex += direction;
+            if (currentQIndex >= activeQuestions.length) currentQIndex = activeQuestions.length - 1;
+            renderSingleQuestion();
+            startQuestionTimer(); // Ulangi waktu 30 detik setiap ganti soal
+        }
+
+        function updateQuizProgress() {
+            let answered = userAnswers.filter(a => a !== null).length;
+            document.getElementById('quiz-progress-text').innerText = `Terjawab: ${answered}/${activeQuestions.length}`;
+        }
+
+        function validateAndGoToRefleksi() {
+            clearInterval(timerInterval); // Matikan Timer
+            
+            let score = 0;
+            for(let i=0; i<activeQuestions.length; i++) {
+                if(userAnswers[i] === activeQuestions[i].ans) {
+                    score += 4; 
+                }
+            }
+            
+            currentScore = score;
+            prevStep(3);
+        }
+
+        function prevStep(step) {
+            if(step === 1 && isQuizActive) {
+                showToast('Ujian sedang berlangsung! Fokus selesaikan soal.', 'error');
+                return;
+            }
+            document.querySelectorAll('.form-step').forEach(el => el.classList.add('hide-section'));
+            document.getElementById(`step-${step}`).classList.remove('hide-section');
+            document.getElementById('form-progress').style.width = step === 1 ? '10%' : step === 2 ? '50%' : '100%';
+        }
+
+        async function submitForm(e) {
+            e.preventDefault();
+            isQuizActive = false; 
+            const btn = document.getElementById('btn-submit');
+            btn.innerHTML = '⏳ Memproses...'; btn.disabled = true;
+
+            const payload = {
+                id: Date.now().toString(),
+                nama: document.getElementById('input-nama').value,
+                absen: document.getElementById('input-absen').value,
+                kelas: document.getElementById('input-kelas').value,
+                skorPilgan: currentScore,
+                refleksi: document.getElementById('input-refleksi').value,
+                status: 'menunggu',
+                nilaiAkhir: null,
+                catatan: ''
+            };
+
+            if (GOOGLE_SCRIPT_URL) {
+                fetch(GOOGLE_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+                .then(() => { successSubmit(btn); })
+                .catch(() => { successSubmit(btn); }); 
+            } else {
+                setTimeout(() => { successSubmit(btn); }, 800);
+            }
+        }
+
+        function successSubmit(btn) {
+            showToast(`Evaluasi Selesai! Skor Pilgan kamu: ${currentScore}/100`, 'success');
+            btn.innerHTML = '✅ Terkirim';
+            setTimeout(() => {
+                document.getElementById('eval-form').reset();
+                document.getElementById('quiz-container').innerHTML = ''; 
+                document.getElementById('quiz-progress-text').innerText = `Terjawab: 0/25`;
+                currentScore = 0;
+                prevStep(1);
+                btn.innerHTML = '🚀 Submit Evaluasi Akhir'; btn.disabled = false;
+                navigate('beranda'); 
+            }, 3000);
+        }
+
+        // --- ANTI-CHEAT ENGINE (Pindah Tab) ---
+
+        function triggerAntiCheat() {
+            if (antiCheatCooldown) return; 
+            antiCheatCooldown = true;
+            setTimeout(() => antiCheatCooldown = false, 2000); 
+
+            cheatCount++;
+            if (cheatCount >= 2) {
+                forceSubmitQuiz();
+            } else {
+                document.getElementById('anticheat-count').innerText = cheatCount;
+                document.getElementById('modal-anticheat').classList.remove('hidden');
+                document.getElementById('modal-anticheat').classList.add('flex');
+            }
+        }
+
+        function forceSubmitQuiz() {
+            clearInterval(timerInterval); // Matikan Timer Kiamat
+            isQuizActive = false; 
+            closeModal('modal-anticheat'); 
+            
+            let score = 0;
+            for(let i=0; i<activeQuestions.length; i++) {
+                if(userAnswers[i] !== null && userAnswers[i] === activeQuestions[i].ans) {
+                    score += 4;
+                }
+            }
+            currentScore = score;
+
+            const refleksiInput = document.getElementById('input-refleksi');
+            if(!refleksiInput.value) refleksiInput.value = "[DIKUMPULKAN PAKSA OLEH SISTEM: TERINDIKASI KECURANGAN]";
+            else refleksiInput.value += "\n\n[TERINDIKASI KECURANGAN]";
+
+            showToast('🚨 Pelanggaran Maksimal! Ujian dikumpulkan paksa.', 'error');
+            
+            const payload = {
+                id: Date.now().toString(),
+                nama: document.getElementById('input-nama').value,
+                absen: document.getElementById('input-absen').value,
+                kelas: document.getElementById('input-kelas').value,
+                skorPilgan: currentScore,
+                refleksi: refleksiInput.value,
+                status: 'menunggu',
+                nilaiAkhir: null,
+                catatan: 'Sistem Anti-Cheat aktif: Siswa berpindah tab/jendela 2 kali.'
+            };
+
+            const btn = document.getElementById('btn-submit');
+            btn.innerHTML = '⏳ Memproses...'; btn.disabled = true;
+
+            if (GOOGLE_SCRIPT_URL) {
+                fetch(GOOGLE_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+                .then(() => { successSubmit(btn); })
+                .catch(() => { successSubmit(btn); });
+            } else {
+                setTimeout(() => { successSubmit(btn); }, 800);
+            }
+        }
+
+        // --- 10. TOAST SYSTEM ---
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            let bg = type === 'success' ? 'bg-emerald-50 border-emerald-200 border text-emerald-800' : 'bg-red-50 border-red-200 border text-red-800';
+            toast.className = `flex items-center gap-2 px-4 py-3 rounded-lg shadow-lg backdrop-blur-md animate-slide-up ${bg}`;
+            toast.innerHTML = `<span>${type==='success'?'✅':'⚠️'}</span> <span class="text-sm font-medium">${msg}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0'; toast.style.transform = 'translateY(10px)'; toast.style.transition = 'all 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>
